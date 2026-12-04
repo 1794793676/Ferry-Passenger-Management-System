@@ -1,0 +1,152 @@
+.travel-filter { display: grid; gap: var(--ocean-space-3); }
+.travel-filter__scroll { overflow-x: auto; scrollbar-width: thin; min-width: 0; }
+#app main .travel-filter__states { display: inline-flex; min-width: max-content; gap: var(--ocean-space-1); border-radius: var(--ocean-radius-pill); }
+.travel-filter__states .ocean-nav-marker { border-radius: var(--ocean-radius-pill); }
+#app .travel-filter__states button {
+  min-height: var(--ocean-space-10);
+  padding: var(--ocean-space-1) var(--ocean-space-3);
+  margin: 0;
+  border: 0;
+  border-radius: var(--ocean-radius-pill);
+  background: transparent;
+  font-size: var(--ocean-text-caption);
+  font-weight: 650;
+}
+#app .travel-filter__states button:not(.primary):hover { background: var(--ocean-surface-float); }
+#app .travel-filter__states:not([data-ocean-nav-ready]) button.primary { background: var(--ocean-gradient-action); }
+.travel-filter__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(108px, .5fr);
+  gap: var(--ocean-space-3);
+  align-items: end;
+}
+.travel-filter__fields label, .travel-payment__reason { margin: 0; display: grid; gap: var(--ocean-space-1); font-size: var(--ocean-text-caption); }
+.travel-filter__fields input, .travel-filter button { margin: 0; }
+.travel-filter > .ocean-button { justify-self: start; }
+.travel-filter__count { justify-self: end; color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+
+.travel-list { display: grid; gap: var(--ocean-space-3); margin-block: var(--ocean-space-4); }
+.travel-list-move { transition: transform var(--ocean-spatial) var(--ocean-ease); }
+#app main .travel-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, .95fr) auto;
+  gap: var(--ocean-space-4);
+  margin: 0;
+  padding: var(--ocean-space-4) var(--ocean-space-6);
+}
+.travel-record h2 { font-size: var(--ocean-text-card); margin: var(--ocean-space-1) 0; overflow-wrap: anywhere; }
+.travel-record__number { color: var(--ocean-deep); font-size: var(--ocean-text-caption); overflow-wrap: anywhere; }
+.travel-record :is(p, button) { margin: 0; }
+.travel-record p { font-size: var(--ocean-text-caption); }
+.travel-record__meta, .travel-record__action { display: grid; gap: var(--ocean-space-1); }
+.travel-record__meta { justify-items: start; overflow-wrap: anywhere; }
+.travel-record__action { justify-items: end; }
+.travel-record__action strong { color: var(--ocean-deep); font-size: var(--ocean-text-section); }
+#app main .travel-workspace { margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.travel-workspace::before, .travel-workspace::after { content: none; }
+.travel-workspace > button { margin: 0 0 var(--ocean-space-4); }
+.travel-order { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--ocean-space-4); align-items: start; }
+.travel-order__main { display: grid; gap: var(--ocean-space-4); }
+.travel-order :is(h2, h3, h4), .travel-exchange h3 { margin: 0; }
+.travel-order h2 { font-size: var(--ocean-text-section); }
+.travel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ocean-space-2); }
+.travel-itinerary__ship { display: flex; flex-wrap: wrap; gap: var(--ocean-space-3); font-size: var(--ocean-text-caption); color: var(--ocean-muted); }
+.travel-person { margin-block-start: var(--ocean-space-3); padding: var(--ocean-space-3); background: var(--ocean-surface-float); border-radius: var(--ocean-radius-control); border: 1px solid var(--ocean-border); }
+.travel-person p { margin: var(--ocean-space-1) 0; font-size: var(--ocean-text-caption); overflow-wrap: anywhere; }
+.travel-person p span + span { margin-inline-start: var(--ocean-space-2); }
+.travel-person button { margin: var(--ocean-space-2) 0 0; }
+.travel-payment__amount { display: block; color: var(--ocean-deep); font-size: var(--ocean-text-kpi); margin-block-start: var(--ocean-space-2); }
+.travel-facts { display: grid; gap: var(--ocean-space-2); margin-block: var(--ocean-space-4); font-variant-numeric: tabular-nums; }
+.travel-facts > div { display: grid; grid-template-columns: minmax(5em, .55fr) minmax(0, 1fr); gap: var(--ocean-space-2); }
+.travel-facts dt { color: var(--ocean-muted); font-size: var(--ocean-text-caption); align-self: center; }
+.travel-facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; font-weight: 650; }
+.travel-payment .travel-facts > div:first-child dd { font-size: var(--ocean-text-caption); }
+.travel-payment__clock { display: flex; justify-content: space-between; align-items: center; gap: var(--ocean-space-2); border-radius: var(--ocean-radius-control); background: var(--ocean-surface-dense); padding: var(--ocean-space-2) var(--ocean-space-3); }
+.travel-payment__clock strong { color: var(--ocean-deep); font-size: var(--ocean-text-section); }
+.travel-actions { display: flex; flex-wrap: wrap; gap: var(--ocean-space-2); margin-block-start: var(--ocean-space-3); }
+.travel-actions button { flex: 1 0 auto; margin: 0; }
+.travel-exchange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ocean-space-3); }
+.travel-exchange p { margin: var(--ocean-space-2) 0 0; }
+.travel-confirm__review pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ocean-muted); font: var(--ocean-text-caption)/1.5 var(--ocean-font); }
+
+.travel-success { display: grid; gap: var(--ocean-space-3); margin-block-start: var(--ocean-space-4); }
+.travel-success__notice { display: flex; gap: var(--ocean-space-3); align-items: center; padding: var(--ocean-space-3) var(--ocean-space-4); border-radius: var(--ocean-radius-card); color: var(--ocean-success); animation: ocean-open var(--ocean-spatial) var(--ocean-ease) both; }
+.travel-success__notice p { margin: 0; }
+.travel-success__check { width: var(--ocean-space-10); height: var(--ocean-space-10); border-radius: var(--ocean-radius-pill); background: var(--ocean-surface-float); border: 1px solid var(--ocean-border); }
+.travel-success__check path { stroke-dasharray: 1; animation: travel-check var(--ocean-shared-duration) var(--ocean-ease) both; }
+.travel-success__notice::after { inset: 0; padding: 0; mask: none; background: radial-gradient(ellipse at 0% 50%, var(--ocean-refract), transparent 70%); animation: travel-halo var(--ocean-shared-duration) var(--ocean-ease) both; }
+.travel-success .voyage-ticket { animation: travel-ticket-reveal var(--ocean-shared-duration) var(--ocean-spring) both; transform-origin: top; }
+.travel-success .voyage-ticket::before { background: linear-gradient(112deg, transparent 40%, var(--ocean-refract), transparent 62%); animation: travel-ticket-scan var(--ocean-shared-duration) var(--ocean-ease) both; }
+@keyframes travel-check { from { stroke-dashoffset: 1; } }
+@keyframes travel-halo { from { opacity: .9; scale: .96; } to { opacity: 0; scale: 1.02; } }
+@keyframes travel-ticket-reveal { from { opacity: 0; scale: 1 .94; translate: 0 -8px; } }
+@keyframes travel-ticket-scan { from { translate: -86% 0; opacity: .5; } to { translate: 86% 0; opacity: 0; } }
+
+#app main .voyage-ticket {
+  --ticket-notch: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .37fr);
+  padding: 0;
+  overflow: clip;
+  border-radius: var(--ocean-radius-panel);
+  border: 1px solid var(--glass-stroke);
+  max-width: 1080px;
+  margin: 0 auto;
+  background-image: repeating-radial-gradient(ellipse at bottom left, transparent 0 15px, color-mix(in srgb, var(--ocean-aqua) 17%, transparent) 16px 17px, transparent 18px 25px);
+  background-color: var(--ocean-surface-fallback);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #app main .voyage-ticket { background-color: var(--glass-fill); }
+}
+.voyage-ticket__body, .voyage-ticket__stub { padding: var(--ocean-space-6); min-width: 0; }
+.voyage-ticket__body { display: grid; align-content: start; gap: var(--ocean-space-3); }
+.voyage-ticket__body h2 { margin: 0; font-size: var(--ocean-text-title); }
+.voyage-ticket__brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ocean-space-2); color: var(--ocean-deep); font-weight: 700; }
+.voyage-ticket__stub { position: relative; display: grid; align-content: center; justify-items: center; gap: var(--ocean-space-3); text-align: center; border-inline-start: 1px dashed var(--ocean-muted); }
+.voyage-ticket__stub::before, .voyage-ticket__stub::after {
+  content: "";
+  position: absolute;
+  inline-size: calc(var(--ticket-notch) * 2);
+  block-size: calc(var(--ticket-notch) * 2);
+  inset-inline-start: calc(-1 * var(--ticket-notch));
+  border-radius: 50%;
+  background: var(--ocean-polar);
+  box-shadow: inset 0 1px 4px var(--ocean-line);
+}
+.voyage-ticket__stub::before { inset-block-start: calc(-1 * var(--ticket-notch)); }
+.voyage-ticket__stub::after { inset-block-end: calc(-1 * var(--ticket-notch)); }
+.voyage-ticket__facts { display: flex; flex-wrap: wrap; gap: var(--ocean-space-3) var(--ocean-space-8); margin: 0; }
+.voyage-ticket__facts dt { color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+.voyage-ticket__facts dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.voyage-ticket__placeholder { display: grid; justify-items: center; gap: var(--ocean-space-1); padding: var(--ocean-space-3); border: 1px solid var(--ocean-border); border-radius: var(--ocean-radius-control); background: var(--ocean-surface-dense); color: var(--ocean-muted); }
+.voyage-ticket__placeholder svg { width: var(--ocean-space-10); }
+.voyage-ticket__placeholder small { color: var(--ocean-muted); }
+.voyage-ticket__number { margin: 0; overflow-wrap: anywhere; font-size: var(--ocean-text-caption); }
+.voyage-ticket__stamp { display: inline-flex; align-items: center; gap: var(--ocean-space-1); padding: var(--ocean-space-1) var(--ocean-space-3); border: 2px solid currentColor; border-radius: var(--ocean-radius-small); color: var(--ocean-success); font-weight: 750; }
+
+@media (max-width: 720px) {
+  .travel-order, .travel-exchange { grid-template-columns: minmax(0, 1fr); }
+  .travel-filter__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app main .travel-record { grid-template-columns: minmax(0, 1fr) auto; padding-inline: var(--ocean-space-4); }
+  .travel-record__route { grid-column: 1 / -1; }
+  #app main .voyage-ticket { grid-template-columns: minmax(0, 1fr); }
+  .voyage-ticket__body, .voyage-ticket__stub { padding: var(--ocean-space-4); }
+  .voyage-ticket__stub { border-inline-start: 0; border-block-start: 1px dashed var(--ocean-muted); }
+  .voyage-ticket__stub::before, .voyage-ticket__stub::after { inset-block-start: calc(-1 * var(--ticket-notch)); inset-block-end: auto; }
+  .voyage-ticket__stub::after { inset-inline-start: auto; inset-inline-end: calc(-1 * var(--ticket-notch)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-list-move { transition: none; }
+  .travel-success__notice, .travel-success__check path, .travel-success__notice::after, .travel-success .voyage-ticket, .travel-success .voyage-ticket::before { animation: none; }
+  .travel-success .voyage-ticket::before { background: none; }
+}
+:root[data-ocean-motion="paused"] :is(.travel-success__notice, .travel-success__check path, .travel-success__notice::after, .travel-success .voyage-ticket),
+:root[data-ocean-motion="paused"] .travel-success .voyage-ticket::before { animation-play-state: paused; }
+
+@media print {
+  .app-shell__chrome, .app-passenger-bar, .app-work-top, .app-sidebar, .travel-workspace > button,
+  .voyage-ticket button, .travel-payment .travel-actions { display: none !important; }
+  #app main .voyage-ticket { display: grid; box-shadow: none; background: white; border: 1px solid var(--ocean-line); break-inside: avoid; animation: none; }
+  #app .voyage-ticket *, #app .voyage-ticket *::before, #app .voyage-ticket *::after { animation: none; transition: none; }
+  .voyage-ticket::before, .voyage-ticket::after, .voyage-ticket__stub::before, .voyage-ticket__stub::after { display: none; }
+}

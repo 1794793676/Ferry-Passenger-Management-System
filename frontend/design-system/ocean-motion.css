@@ -1,0 +1,135 @@
+.ocean-optics { position: absolute; pointer-events: none; overflow: hidden; }
+
+:where(.ocean-glass, [data-ocean-light]) { position: relative; isolation: isolate; }
+:is(.ocean-glass, [data-ocean-light])::before,
+:is(.ocean-glass, [data-ocean-light])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+:is(.ocean-glass, [data-ocean-light])::before {
+  opacity: .64;
+  border: 1px solid rgb(255 255 255 / 48%);
+  background: radial-gradient(ellipse at var(--ocean-light-x, 28%) var(--ocean-light-y, 0%), rgb(255 255 255 / 55%), transparent 61%);
+  transition: opacity var(--ocean-micro) var(--ocean-ease);
+}
+:is(.ocean-glass, [data-ocean-light])::after {
+  inset: 2px;
+  padding: 2px;
+  background: linear-gradient(151deg, var(--ocean-white), transparent 29% 64%, var(--ocean-refract));
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+  opacity: .62;
+}
+@supports ((filter: url("#ocean-surface-displacement")) and (mask-composite: exclude)) {
+  :root[data-ocean-motion="active"] :is(.ocean-glass--float, [data-ocean-refraction])::after {
+    padding: 5px;
+    background:
+      repeating-linear-gradient(153deg, transparent 0 5px, rgb(255 255 255 / 70%) 7px, transparent 11px),
+      radial-gradient(ellipse at var(--ocean-light-x, 18%) var(--ocean-light-y, 0%), var(--ocean-white), transparent 60%),
+      linear-gradient(155deg, var(--ocean-refract), transparent 41%, rgb(76 156 191 / 42%));
+    filter: url("#ocean-surface-displacement");
+  }
+}
+[data-ocean-lit]:is(.ocean-glass, [data-ocean-light])::before { opacity: 1; }
+
+:is([data-ocean-magnetic], [data-ocean-ripple], .ocean-button) { position: relative; overflow: clip; }
+:is([data-ocean-magnetic], [data-ocean-ripple], .ocean-button)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--ocean-light-x, 42%) var(--ocean-light-y, 0%), rgb(255 255 255 / 42%), transparent 62%);
+  transform: translate(var(--ocean-pull-x, 0px), var(--ocean-pull-y, 0px));
+  transition: transform var(--ocean-micro) var(--ocean-spring), opacity var(--ocean-micro) var(--ocean-ease);
+}
+:is([data-ocean-magnetic], .ocean-button)[data-ocean-lit]:not(:disabled)::before { opacity: .82; border-color: rgb(255 255 255 / 65%); }
+:is([data-ocean-magnetic], [data-ocean-ripple], .ocean-button):not(:disabled):active::before {
+  opacity: 1;
+  transform: translate(var(--ocean-pull-x, 0px), var(--ocean-pull-y, 0px)) scale(.88);
+}
+#app [data-ocean-magnetic].primary { background: var(--ocean-gradient-action); border-color: var(--ocean-deep); box-shadow: var(--ocean-shadow-action); }
+#app [data-ocean-magnetic].primary:disabled {
+  opacity: 1;
+  color: var(--ocean-muted);
+  background: color-mix(in srgb, var(--ocean-unavailable) 24%, var(--ocean-polar));
+  border-color: var(--ocean-line);
+  box-shadow: none;
+}
+#app .seats button.primary:not(:disabled) { animation: ocean-seat-spring var(--ocean-spatial) var(--ocean-spring); }
+.ocean-ripple {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 88%);
+  background: radial-gradient(circle, rgb(255 255 255 / 4%) 30%, rgb(186 239 253 / 37%) 65%, transparent 75%);
+}
+@keyframes ocean-seat-spring { 0% { scale: .96; } 48% { scale: 1.055; } 100% { scale: 1; } }
+@keyframes ocean-open { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+[data-ocean-nav] { position: relative; isolation: isolate; }
+#app [data-ocean-nav] {
+  padding: var(--ocean-space-2);
+  border-radius: var(--ocean-radius-card);
+  background: var(--ocean-surface-dense);
+  border: 1px solid var(--ocean-border);
+}
+.ocean-nav-marker {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: var(--ocean-nav-width, 0px);
+  height: var(--ocean-nav-height, 0px);
+  border-radius: var(--ocean-radius-control);
+  translate: var(--ocean-nav-rect, 0px 0px);
+  pointer-events: none;
+  background: var(--ocean-gradient-action);
+  box-shadow: var(--ocean-inner-light), var(--ocean-shadow-action);
+  opacity: 0;
+  transition: translate var(--ocean-spatial) var(--ocean-spring), width var(--ocean-spatial) var(--ocean-spring),
+    height var(--ocean-spatial) var(--ocean-spring), opacity var(--ocean-micro) var(--ocean-ease);
+}
+[data-ocean-nav-ready] .ocean-nav-marker { opacity: 1; }
+#app [data-ocean-nav-ready] button.primary { background: transparent; border-color: transparent; }
+#app [data-ocean-nav-ready] button { transition: color var(--ocean-micro), background var(--ocean-micro); }
+
+.ocean-page-heading { position: fixed; z-index: 3; pointer-events: none; }
+.ocean-shared-outline, .ocean-page-outline, .ocean-auth-exit {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: top left;
+  border-radius: var(--ocean-radius-card);
+  border: 2px solid var(--ocean-border-float);
+  box-shadow: var(--ocean-inner-light), var(--ocean-shadow);
+}
+.ocean-page-outline { border-color: transparent; box-shadow: none; background: rgb(229 248 255 / 25%); }
+.ocean-auth-exit { background: var(--ocean-surface); border-radius: var(--ocean-radius-float); }
+
+.ocean-dialog { position: fixed; inset-block: 0; }
+.ocean-dialog[open] { animation-duration: var(--ocean-spatial); animation-timing-function: var(--ocean-spring); }
+.ocean-dialog[open]::backdrop { animation: ocean-depth var(--ocean-spatial) var(--ocean-ease); backdrop-filter: blur(5px); }
+@keyframes ocean-depth { from { opacity: 0; } }
+
+:root[data-ocean-motion="paused"] :is(.ocean-ambient i, .ocean-spinner, .ocean-skeleton span, .ocean-dialog[open], .welcome-auth, .auth-refund[open] form),
+:root[data-ocean-motion="paused"] .ocean-dialog[open]::backdrop {
+  animation-play-state: paused;
+}
+:root[data-ocean-motion="reduced"] :is(.ocean-ambient i, .ocean-spinner, .ocean-skeleton span, .ocean-dialog[open], #app .seats button.primary, .welcome-auth, .auth-refund[open] form),
+:root[data-ocean-motion="reduced"] .ocean-dialog[open]::backdrop {
+  animation: none;
+}
+:root[data-ocean-motion="reduced"] { --ocean-micro: 0ms; --ocean-spatial: 0ms; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #app article[data-ocean-light] { transition: translate var(--ocean-micro) var(--ocean-spring), box-shadow var(--ocean-micro) var(--ocean-ease); }
+  #app article[data-ocean-light]:hover { translate: 0 -3px; box-shadow: var(--ocean-inner-light), var(--ocean-shadow-float); }
+}
+@media print { :is(.ocean-page-heading, .ocean-page-outline, .ocean-shared-outline, .ocean-auth-exit, .ocean-nav-marker) { display: none; } }

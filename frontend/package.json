@@ -1,0 +1,26 @@
+{
+  "name": "ferry-terminal-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.14.9",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.6",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "^3.3.14"
+  }
+}

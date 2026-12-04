@@ -1,0 +1,26 @@
+.el-message:is(.el-message--success, .el-message--warning, .el-message--error, .el-message--info, .ocean-toast) {
+  --toast-tone: var(--ocean-info);
+  --el-message-text-color: var(--ocean-ink);
+  background: var(--ocean-surface-fallback);
+  border: 1px solid var(--ocean-border-float);
+  border-inline-start: 4px solid var(--toast-tone);
+  border-radius: var(--ocean-radius-control);
+  box-shadow: var(--ocean-inner-light), var(--ocean-shadow-float);
+  max-width: calc(100vw - var(--ocean-space-8));
+  transition-duration: var(--ocean-normal);
+}
+
+.el-message.el-message--success { --toast-tone: var(--ocean-success); }
+.el-message.el-message--warning { --toast-tone: var(--ocean-warning); }
+.el-message.el-message--error { --toast-tone: var(--ocean-error); }
+.el-message .el-message__icon { color: var(--toast-tone, var(--ocean-info)); }
+.el-message .el-message__content { line-height: 1.5; overflow-wrap: anywhere; }
+.el-message.el-message-fade-enter-from { translate: 0 -8px; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .el-message:is(.el-message--success, .el-message--warning, .el-message--error, .el-message--info, .ocean-toast) {
+    background: var(--ocean-surface-float);
+    -webkit-backdrop-filter: blur(var(--ocean-blur-float)) saturate(var(--ocean-saturation));
+    backdrop-filter: blur(var(--ocean-blur-float)) saturate(var(--ocean-saturation));
+  }
+}

@@ -1,0 +1,81 @@
+.reports-workspace { display: grid; gap: var(--ocean-space-6); min-inline-size: 0; }
+.report-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) minmax(0,.8fr) minmax(0,1.2fr) auto; align-items: end; gap: var(--ocean-space-3); }
+.reports-workspace--staff .report-filters { grid-template-columns: repeat(2,minmax(0,1fr)) auto; }
+.report-filters label { display: grid; min-inline-size: 0; gap: var(--ocean-space-1); color: var(--ocean-ink); margin: 0; font-size: var(--ocean-text-caption); font-weight: 650; }
+.report-filters :is(input, button) { margin: 0; }
+.report-refresh { margin-block: calc(-1 * var(--ocean-space-4)); inline-size: min(100%, 220px); justify-self: end; }
+.report-refresh .ocean-skeleton span { block-size: 5px; }
+.report-error { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ocean-space-2); padding: var(--ocean-space-2) var(--ocean-space-4); border-radius: var(--ocean-radius-control); color: color-mix(in srgb,var(--ocean-error) 75%,var(--ocean-ink)); }
+.report-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--ocean-space-3); margin-block-end: var(--ocean-space-3); }
+.report-section-heading h2, .report-details h2 { margin: 0; font-size: var(--ocean-text-section); }
+.report-section-heading p { margin: var(--ocean-space-1) 0 0; font-size: var(--ocean-text-caption); }
+.report-export { display: flex; flex-wrap: wrap; gap: var(--ocean-space-2); }
+.report-export button { margin: 0; }
+.report-metrics, .report-bento { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--ocean-space-4); }
+.report-metrics > * { grid-column: span 3; }
+.report-metrics[data-metric-count="7"] > :nth-child(n+5) { grid-column: span 4; }
+#app main article.report-metric {
+  display: grid; gap: var(--ocean-space-2); margin: 0; padding: var(--ocean-space-4); min-inline-size: 0;
+  border-radius: var(--ocean-radius-card);
+}
+@supports (backdrop-filter: blur(1px)) {
+  #app main article.report-metric { background: var(--glass-fill); }
+}
+#app main article.report-metric--lead { background: linear-gradient(145deg,var(--ocean-white),var(--ocean-mist)); }
+.report-metric__head, .report-metric__value { display: flex; align-items: center; gap: var(--ocean-space-2); min-inline-size: 0; }
+.report-metric__head { justify-content: space-between; color: var(--ocean-ink); font-weight: 630; }
+.report-metric__icon { box-sizing: content-box; padding: var(--ocean-space-2); color: var(--ocean-deep); background: var(--ocean-surface-dense); border-radius: var(--ocean-radius-small); transition: translate var(--ocean-micro) var(--ocean-spring); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .report-metric:hover .report-metric__icon { translate: 0 -3px; }
+}
+.report-metric__value { align-items: baseline; flex-wrap: wrap; color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+.report-metric__value strong { color: var(--ocean-deep); font-size: var(--ocean-text-section); line-height: 1.2; overflow-wrap: anywhere; }
+.report-metric--lead .report-metric__value strong { font-size: var(--ocean-text-kpi); }
+.report-chart { grid-column: span 4; min-width: 0; padding: var(--ocean-space-4); }
+.report-chart[data-report-chart="income"] { grid-column: span 7; }
+.report-chart[data-report-chart="daily"] { grid-column: span 5; }
+.report-chart[data-report-chart="occupancy"] { grid-column: span 12; }
+.report-chart .report-chart__head {
+  display: flex; justify-content: space-between; flex-wrap: nowrap; gap: var(--ocean-space-2);
+  margin: 0 0 var(--ocean-space-2); padding: 0; color: var(--ocean-ink); background: transparent;
+}
+.report-chart__head h2 { font-size: var(--ocean-text-card); margin: 0; }
+.report-chart__head span, .report-chart__note { color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+.report-chart__canvas { height: 248px; min-inline-size: 0; overflow: clip; }
+.report-chart:is([data-report-chart="income"],[data-report-chart="daily"]) .report-chart__canvas { height: 282px; }
+.report-chart__note { margin: var(--ocean-space-2) 0 0; }
+.report-chart-tooltip { border-radius: var(--ocean-radius-control) !important; box-shadow: var(--ocean-shadow-float) !important; }
+@supports (backdrop-filter: blur(1px)) {
+  .report-chart-tooltip { background-color: var(--ocean-surface-dense) !important; backdrop-filter: blur(var(--ocean-blur-dense)); }
+}
+.report-chart-tooltip, .report-chart-tooltip * { font-variant-numeric: tabular-nums; }
+.report-details { padding: var(--ocean-space-4); }
+.report-details__tabs { overflow-x: auto; margin-block: var(--ocean-space-3); scrollbar-width: thin; }
+#app .report-details__tabs nav { display: inline-flex; min-inline-size: max-content; gap: var(--ocean-space-1); flex-wrap: nowrap; }
+#app .report-details__tabs button { margin: 0; min-block-size: 40px; white-space: nowrap; font-size: var(--ocean-text-caption); }
+.report-details .ocean-table-scroll { margin-block-start: var(--ocean-space-3); }
+.report-details td, .report-details th { white-space: nowrap; }
+.reports-workspace :is(.report-metric, .report-chart, .report-details, .ocean-table-scroll) {
+  /* Preserve tinted surfaces without re-sampling the moving scene under every chart. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.report-low { display: inline-flex; color: color-mix(in srgb,var(--ocean-error) 78%,var(--ocean-ink)); margin-inline-start: var(--ocean-space-1); }
+@media (max-width: 1000px) {
+  .report-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .report-filters button { justify-self: start; }
+  .report-chart[data-report-chart] { grid-column: span 6; }
+  .report-chart:is([data-report-chart="income"],[data-report-chart="occupancy"]) { grid-column: span 12; }
+}
+@media (max-width: 650px) {
+  .report-filters, .report-chart, .report-details { padding: var(--ocean-space-3); }
+  .reports-workspace--staff .report-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .report-metrics, .report-bento { gap: var(--ocean-space-3); }
+  .report-metrics > *, .report-metrics[data-metric-count="7"] > :nth-child(n) { grid-column: span 6; }
+  .report-metrics[data-metric-count="7"] > :first-child { grid-column: span 12; }
+  .report-chart[data-report-chart] { grid-column: span 12; }
+}
+@media print {
+  .report-filters, .report-refresh, .report-export { display: none; }
+  .report-chart, .report-metric { break-inside: avoid; background: white !important; box-shadow: none !important; }
+}

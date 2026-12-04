@@ -1,0 +1,207 @@
+@import "./design-system/ocean.css";
+@import "./design-system/toast.css";
+@import "./design-system/ocean-scene.css";
+@import "./design-system/ocean-motion.css";
+@import "./design-system/layout/app-shell.css";
+@import "./design-system/auth/auth.css";
+@import "./design-system/sailings/sailings.css";
+@import "./design-system/booking/booking.css";
+@import "./design-system/orders/orders.css";
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ocean-polar);
+  color: var(--ocean-ink);
+  font: 16px/1.6 var(--ocean-font);
+  font-variant-numeric: tabular-nums;
+}
+header,
+article,
+nav,
+.bar,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+header {
+  background: #10364c;
+  color: white;
+  justify-content: space-between;
+  padding: 16px 6%;
+}
+header strong {
+  font-size: 22px;
+}
+main {
+  width: min(1120px, 90%);
+  margin: 36px auto;
+}
+small {
+  color: #087972;
+  font-weight: bold;
+}
+.panel,
+article {
+  background: white;
+  padding: 26px;
+  border: 1px solid #dbe5ea;
+  border-radius: 16px;
+  margin: 14px 0;
+}
+article div {
+  flex: 1;
+}
+p {
+  color: var(--ocean-muted);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ocean-focus);
+  outline-offset: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid #c7d7df;
+  border-radius: 9px;
+  background: white;
+  color: #16394f;
+  padding: 9px 15px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  margin: 3px;
+}
+button:hover {
+  border-color: #08847d;
+}
+.primary {
+  background: #087870;
+  color: white;
+  border-color: #087870;
+}
+button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+label {
+  display: block;
+  margin: 14px 0;
+}
+label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.bar,
+footer {
+  margin: 22px 0;
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 76px));
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  main {
+    margin: 18px auto;
+  }
+  .panel,
+  article {
+    padding: 16px;
+  }
+  nav {
+    gap: 3px;
+  }
+  .bar input {
+    width: 100%;
+  }
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.metrics section,
+.ticket {
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #dae5ed;
+}
+.metrics b {
+  display: block;
+  font-size: 24px;
+  color: #087870;
+}
+table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  width: 100%;
+  margin-top: 20px;
+}
+td,
+th {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #dae5ed;
+}
+.chip {
+  display: inline-block;
+  padding: 6px;
+  background: #edf6f5;
+  margin: 4px;
+}
+.qr {
+  width: 86px;
+  height: 86px;
+  background: repeating-conic-gradient(#15364c 0 25%, white 0 50%) 0/13px 17px;
+}
+.ticket {
+  border-top: 6px solid #087870;
+}
+.demo {
+  text-align: center;
+  background: #ffefbe;
+  color: #61440c;
+  padding: 9px;
+  font-size: 14px;
+}
+@media print {
+  header,
+  nav,
+  button,
+  .demo {
+    display: none !important;
+  }
+}
+.low {
+  background: #fff0ef;
+  color: #a41c22;
+  font-weight: 600;
+}
+.seats small {
+  display: block;
+  color: inherit;
+}
+.seats button {
+  padding: 9px 4px;
+}
+article,
+section {
+  overflow-wrap: anywhere;
+}

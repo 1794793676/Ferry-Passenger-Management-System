@@ -1,0 +1,229 @@
+.ocean-scene[data-ocean-composition="journey"] {
+  --journey-horizon: clamp(190px, 33vh, 300px);
+}
+
+.ocean-scene[data-ocean-composition="journey"] .ocean-scene-air {
+  background:
+    radial-gradient(ellipse at 73% calc(var(--journey-horizon) - 72px), color-mix(in srgb, var(--ocean-white) 92%, #ffeab9), transparent 31%),
+    linear-gradient(116deg, var(--ocean-polar), transparent 59%),
+    linear-gradient(var(--ocean-mist), var(--ocean-polar) calc(var(--journey-horizon) - 6px),
+      var(--ocean-mist) var(--journey-horizon), var(--ocean-aqua) 61%, var(--ocean-mist) 100%);
+}
+.ocean-scene[data-ocean-composition="journey"] .ocean-coast {
+  inset: 0;
+  width: 102%;
+  height: calc(var(--journey-horizon) * 2);
+}
+.ocean-scene[data-ocean-composition="journey"] .ocean-distant-coast { opacity: .76; }
+.ocean-scene[data-ocean-composition="journey"] .ocean-vessel {
+  transform: translate(calc(450px + var(--ocean-parallax-x, 0px)), calc(4px + var(--ocean-parallax-y, 0px))) scale(.90);
+}
+.ocean-scene[data-ocean-composition="journey"] .ocean-sun-trail {
+  inset: var(--journey-horizon) 0 0;
+  opacity: .74;
+  background: radial-gradient(ellipse at 73% 4%, var(--ocean-white), transparent 44%);
+}
+.ocean-scene[data-ocean-composition="journey"] .ocean-caustics {
+  top: calc(var(--journey-horizon) - 28px);
+  height: 65%;
+  opacity: .55;
+}
+
+.journey-hero {
+  min-block-size: clamp(300px, 37svh, 410px);
+  display: flex;
+  align-items: center;
+  padding: var(--ocean-space-4) clamp(var(--ocean-space-4), 4vw, var(--ocean-space-16)) var(--ocean-space-10);
+}
+.journey-hero__copy { max-inline-size: 40rem; }
+.journey-hero__copy p { margin: 0; color: var(--ocean-ink); }
+.journey-hero__copy p:first-child {
+  font-size: var(--ocean-text-caption);
+  font-weight: 750;
+  letter-spacing: .23em;
+  color: var(--ocean-deep);
+}
+.journey-hero__copy h2 {
+  margin: var(--ocean-space-3) 0 var(--ocean-space-4);
+  font-size: var(--ocean-text-hero);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.journey-hero__copy p:last-child { font-size: var(--ocean-text-card); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-ocean-motion="active"] .journey-hero__copy {
+      animation: journey-hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+    @keyframes journey-hero-out { to { opacity: 0; translate: 0 -20px; } }
+  }
+}
+
+.journey-search {
+  padding: var(--ocean-space-6);
+  border-radius: var(--ocean-radius-float);
+}
+.journey-hero + .journey-search { margin-block-start: calc(-1 * var(--ocean-space-8)); }
+.journey-search h1 { margin: 0 0 var(--ocean-space-3); font-size: var(--ocean-text-section); line-height: 1.25; }
+.journey-search__controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(116px, .54fr);
+  align-items: end;
+  gap: var(--ocean-space-4);
+}
+.journey-search__controls label { display: grid; gap: var(--ocean-space-1); margin: 0; min-inline-size: 0; }
+.journey-search__controls label > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--ocean-space-1);
+  font-size: var(--ocean-text-caption);
+  font-weight: 650;
+}
+.journey-search__controls label :is(input, .ocean-control), .journey-search__controls button {
+  min-block-size: 48px;
+  margin: 0;
+}
+.journey-search__controls label input { color-scheme: light; }
+#app .journey-search button:disabled, #app .journey-pages button:disabled { opacity: 1; }
+
+.journey-results { margin-block-start: var(--ocean-space-8); }
+.journey-results__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ocean-space-3);
+  margin-block-end: var(--ocean-space-3);
+}
+.journey-results__heading h2 { margin: 0; font-size: var(--ocean-text-section); }
+.journey-results__heading span { font-size: var(--ocean-text-caption); color: var(--ocean-ink); }
+.journey-results__error {
+  display: flex;
+  align-items: center;
+  gap: var(--ocean-space-2);
+  padding: var(--ocean-space-3) var(--ocean-space-4);
+  border-radius: var(--ocean-radius-control);
+  color: color-mix(in srgb, var(--ocean-error) 70%, var(--ocean-ink));
+}
+.journey-results__body { display: grid; overflow-anchor: none; }
+.journey-results__body > .journey-grid { grid-area: 1 / 1; }
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--ocean-space-4);
+}
+.journey-grid--waiting { visibility: hidden; }
+.journey-grid-move { transition: transform var(--ocean-spatial) var(--ocean-ease); }
+
+#app main article.journey-card {
+  position: relative;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--ocean-space-3);
+  margin: 0;
+  padding: var(--ocean-space-6);
+  border-radius: var(--ocean-radius-panel);
+  border-color: var(--glass-stroke);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #app main article.journey-card { background: var(--glass-fill); }
+}
+.journey-card__heading, .journey-card__metadata, .journey-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ocean-space-2);
+}
+.journey-card__heading h3 { margin: 0; font-size: var(--ocean-text-card); overflow-wrap: anywhere; }
+.journey-card__metadata { font-size: var(--ocean-text-caption); color: var(--ocean-ink); }
+.journey-card__metadata > span:first-child { display: inline-flex; gap: var(--ocean-space-1); align-items: center; }
+.journey-card__actions { border-block-start: 1px solid var(--ocean-line); padding-block-start: var(--ocean-space-3); }
+.journey-card__actions button { margin: 0 0 0 auto; }
+.journey-card__fare { display: flex; align-items: baseline; gap: var(--ocean-space-1); }
+.journey-card__fare strong { font-size: 1.5rem; color: var(--ocean-deep); }
+.journey-card__fare span { font-size: var(--ocean-text-caption); color: var(--ocean-muted); }
+
+.journey-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(56px, .9fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--ocean-space-2);
+  padding-block: var(--ocean-space-2);
+}
+.journey-time__endpoint { min-inline-size: 0; }
+.journey-time__endpoint--end { grid-column: 3; text-align: end; }
+.journey-time__port { display: block; font-weight: 650; overflow-wrap: anywhere; }
+.journey-time time { display: grid; font-size: var(--ocean-text-caption); color: var(--ocean-muted); }
+.journey-time strong { display: inline-block; justify-self: start; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.2; color: var(--ocean-ink); }
+.journey-time__endpoint--end strong { justify-self: end; }
+.journey-time__crossing { display: grid; grid-column: 2; justify-items: center; gap: var(--ocean-space-1); color: var(--ocean-deep); font-size: var(--ocean-text-caption); text-align: center; }
+.journey-time__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+}
+.journey-time__track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 2px;
+  background: repeating-linear-gradient(90deg, var(--ocean-brand) 0 4px, transparent 4px 9px);
+  opacity: .48;
+  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
+}
+.journey-time__track svg {
+  z-index: 1;
+  inline-size: 29px;
+  padding: 2px;
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--ocean-radius-pill);
+  background: var(--ocean-polar);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-ocean-motion="active"] .journey-time__track::before {
+    animation: journey-track calc(var(--ocean-ambient-period) / 2) linear infinite;
+  }
+  #app main article.journey-card[data-ocean-lit] { box-shadow: var(--ocean-inner-light), var(--ocean-shadow-float); }
+  :root[data-ocean-motion="active"] .journey-card[data-ocean-lit]::after {
+    transform: perspective(450px) rotateX(1.4deg) rotateY(-1.6deg);
+  }
+}
+@keyframes journey-track { to { background-position: 90px 0; } }
+.journey-card::after { transition: transform var(--ocean-normal) var(--ocean-ease); }
+.journey-detail-times { max-inline-size: 640px; }
+.journey-placeholder { min-block-size: 235px; align-content: center; border-radius: var(--ocean-radius-panel); }
+.journey-empty { border-radius: var(--ocean-radius-panel); }
+.journey-pages { justify-content: center; gap: var(--ocean-space-3); }
+
+@media (max-width: 840px) {
+  .journey-search__controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-hero { min-block-size: 300px; padding-inline: var(--ocean-space-4); }
+  .ocean-scene[data-ocean-composition="journey"] .ocean-vessel {
+    transform: translate(calc(320px + var(--ocean-parallax-x, 0px)), calc(2px + var(--ocean-parallax-y, 0px))) scale(.88);
+  }
+}
+@media (max-width: 620px) {
+  .journey-grid { grid-template-columns: minmax(0, 1fr); }
+  .journey-grid--loading > :nth-child(n+2) { display: none; }
+  .journey-hero { min-block-size: 232px; align-items: start; padding-block-start: var(--ocean-space-3); }
+  .journey-hero__copy p:last-child { font-size: var(--ocean-text-body); }
+  .journey-search { padding: var(--ocean-space-4); border-radius: var(--ocean-radius-panel); }
+  .journey-search__controls { gap: var(--ocean-space-3); }
+  #app main article.journey-card { padding: var(--ocean-space-4); }
+  .ocean-scene[data-ocean-composition="journey"] { --journey-horizon: 166px; }
+  .ocean-scene[data-ocean-composition="journey"] .ocean-coast { height: 338px; }
+  .ocean-scene[data-ocean-composition="journey"] .ocean-vessel {
+    transform: translate(calc(350px + var(--ocean-parallax-x, 0px)), 197px) scale(.84);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-grid-move { transition: none; }
+}

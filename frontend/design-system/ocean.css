@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  --ocean-polar: #f0f7fc;
+  --ocean-mist: #d4edf7;
+  --ocean-aqua: #89cedd;
+  --ocean-brand: #367fad;
+  --ocean-deep: #17658d;
+  --ocean-ink: #15354d;
+  --ocean-secondary: #527489;
+  --ocean-muted: color-mix(in srgb, var(--ocean-secondary) 85%, var(--ocean-ink));
+  --ocean-white: #ffffff;
+  --ocean-success: #218b73;
+  --ocean-warning: #b77a22;
+  --ocean-error: #cc4c59;
+  --ocean-info: var(--ocean-brand);
+  --ocean-unavailable: #91a5b2;
+
+  --ocean-space-1: 4px;
+  --ocean-space-2: 8px;
+  --ocean-space-3: 12px;
+  --ocean-space-4: 16px;
+  --ocean-space-6: 24px;
+  --ocean-space-8: 32px;
+  --ocean-space-10: 40px;
+  --ocean-space-12: 48px;
+  --ocean-space-16: 64px;
+  --ocean-radius-small: 10px;
+  --ocean-radius-control: 14px;
+  --ocean-radius-card: 22px;
+  --ocean-radius-panel: 28px;
+  --ocean-radius-float: 34px;
+  --ocean-radius-pill: 999px;
+
+  --ocean-font: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --ocean-text-caption: 0.8125rem;
+  --ocean-text-body: 0.9375rem;
+  --ocean-text-card: 1.125rem;
+  --ocean-text-section: 1.375rem;
+  --ocean-text-title: clamp(1.75rem, 2.6vw, 2.25rem);
+  --ocean-text-hero: clamp(2rem, 5vw, 4rem);
+  --ocean-text-kpi: clamp(1.75rem, 3vw, 2.5rem);
+
+  --ocean-surface: rgb(255 255 255 / 29%);
+  --ocean-surface-dense: rgb(255 255 255 / 68%);
+  --ocean-surface-float: rgb(255 255 255 / 56%);
+  --ocean-surface-fallback: var(--ocean-polar);
+  --ocean-blur: 36px;
+  --ocean-blur-dense: 24px;
+  --ocean-blur-float: 42px;
+  --ocean-saturation: 145%;
+  --ocean-border: rgb(255 255 255 / 72%);
+  --ocean-border-float: rgb(255 255 255 / 91%);
+  --ocean-line: rgb(21 53 77 / 17%);
+  --ocean-inner-light: inset 0 1px 1px rgb(255 255 255 / 74%), inset 1px 0 1px rgb(255 255 255 / 36%), inset 0 -1px 2px rgb(54 127 173 / 15%);
+  --ocean-shadow: 0 10px 34px rgb(23 101 141 / 10%), 0 2px 6px rgb(21 53 77 / 5%);
+  --ocean-shadow-float: 0 22px 56px rgb(23 101 141 / 19%), 0 4px 12px rgb(21 53 77 / 9%);
+  --ocean-shadow-action: 0 6px 16px rgb(23 101 141 / 21%);
+  --ocean-gradient-action: linear-gradient(145deg, var(--ocean-deep), color-mix(in srgb, var(--ocean-deep) 88%, var(--ocean-aqua)) 60%, #235f8a);
+  --ocean-gradient-danger: linear-gradient(145deg, #a62f40, #842637);
+  --ocean-focus: color-mix(in srgb, var(--ocean-deep) 90%, var(--ocean-white));
+  --ocean-scrim: rgb(21 53 77 / 28%);
+  --ocean-fast: 140ms;
+  --ocean-normal: 240ms;
+  --ocean-slow: 380ms;
+  --ocean-loop: 1.6s;
+  --ocean-micro: 190ms;
+  --ocean-spatial: 410ms;
+  --ocean-ambient-period: 29s;
+  --ocean-page-duration: 320ms;
+  --ocean-shared-duration: 480ms;
+  --ocean-ripple-duration: 390ms;
+  --ocean-stagger-duration: 300ms;
+  --ocean-stagger-step: 56ms;
+  --ocean-refract: rgb(216 250 255 / 73%);
+  --ocean-ease: cubic-bezier(.2, .7, .25, 1);
+  --ocean-spring: cubic-bezier(.22, 1.46, .4, 1);
+  --ocean-shared-ease: cubic-bezier(.22, 1.12, .36, 1);
+  --ocean-ripple-ease: cubic-bezier(.19, .72, .34, 1);
+}
+
+.ocean-numeric { font-variant-numeric: tabular-nums; }
+
+.ocean-glass {
+  --glass-fill: var(--ocean-surface);
+  --glass-blur: var(--ocean-blur);
+  --glass-stroke: var(--ocean-border);
+  --glass-shadow: var(--ocean-shadow);
+  background: var(--ocean-surface-fallback);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--ocean-inner-light), var(--glass-shadow);
+}
+
+.ocean-glass--dense {
+  --glass-fill: var(--ocean-surface-dense);
+  --glass-blur: var(--ocean-blur-dense);
+}
+
+.ocean-glass--float {
+  --glass-fill: var(--ocean-surface-float);
+  --glass-blur: var(--ocean-blur-float);
+  --glass-stroke: var(--ocean-border-float);
+  --glass-shadow: var(--ocean-shadow-float);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ocean-glass {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--ocean-saturation));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--ocean-saturation));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ocean-fast: 0ms;
+    --ocean-normal: 0ms;
+    --ocean-slow: 0ms;
+    --ocean-micro: 0ms;
+    --ocean-spatial: 0ms;
+  }
+}

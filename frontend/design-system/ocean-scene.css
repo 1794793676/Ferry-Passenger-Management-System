@@ -1,0 +1,109 @@
+.ocean-scene {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ocean-polar);
+}
+
+.ocean-scene > :is(div, svg, canvas) { position: absolute; pointer-events: none; }
+.ocean-scene-sea, .ocean-scene-air, .ocean-ambient, .ocean-grain { inset: 0; }
+.ocean-scene-sea {
+  background: linear-gradient(151deg, var(--ocean-white), var(--ocean-polar) 38%, var(--ocean-mist));
+}
+.ocean-scene-air, .ocean-coast { opacity: 0; transition: opacity var(--ocean-spatial) var(--ocean-ease); }
+.ocean-scene-air {
+  background:
+    radial-gradient(ellipse at 68% 36%, rgb(255 251 221 / 96%), transparent 21%),
+    radial-gradient(ellipse at 55% 43%, rgb(255 255 252 / 92%), transparent 45%),
+    linear-gradient(#b7ddf1 0%, var(--ocean-polar) 43%, #c7eaf2 47%, #79bfd2 66%, #55a5c1 100%);
+}
+.ocean-scene[data-scene="immersive"] :is(.ocean-scene-air, .ocean-coast) { opacity: 1; }
+.ocean-coast {
+  inset: -1.6% auto auto -1.1%;
+  inline-size: 102.2%;
+  block-size: 103.2%;
+  transform: translate(calc(var(--ocean-parallax-x, 0px) * .35), calc(var(--ocean-parallax-y, 0px) * .4));
+}
+.ocean-vessel {
+  transform: translate(calc(var(--ocean-parallax-x, 0px) * .9), calc(var(--ocean-parallax-y, 0px) * .5));
+}
+.ocean-distant-coast, .ocean-sun-trail { opacity: 0; }
+.ocean-scene[data-ocean-composition="auth"] .ocean-distant-coast { opacity: .58; }
+.ocean-scene[data-ocean-composition="auth"] .ocean-scene-air {
+  background:
+    radial-gradient(ellipse at 54% 37%, rgb(255 252 227 / 96%), transparent 32%),
+    radial-gradient(ellipse at 12% 12%, var(--ocean-polar), transparent 51%),
+    linear-gradient(#a6ccdf 0%, var(--ocean-polar) 43%, #c7eaf2 47%, #79bbce 66%, #5ba0bc 100%);
+}
+.ocean-scene[data-ocean-composition="auth"] .ocean-vessel {
+  transform: translate(calc(var(--ocean-parallax-x, 0px) * .9 - 38px), calc(var(--ocean-parallax-y, 0px) * .5 + 76px)) scale(.84);
+}
+.ocean-scene[data-ocean-composition="auth"] .ocean-sun-trail {
+  inset: 43% 0 0;
+  opacity: .62;
+  background:
+    radial-gradient(ellipse at 51% 2%, rgb(255 255 249 / 93%), transparent 39%),
+    radial-gradient(ellipse at 53% 42%, rgb(255 253 225 / 52%), transparent 52%);
+  mask-image: linear-gradient(transparent, black 13% 66%, transparent);
+}
+.ocean-scene[data-ocean-composition="auth"] .ocean-caustics { opacity: .49; }
+.ocean-ambient { transform: translate(var(--ocean-parallax-x, 0px), var(--ocean-parallax-y, 0px)); }
+.ocean-ambient i {
+  position: absolute;
+  inline-size: 60vw;
+  block-size: 57vh;
+  border-radius: 47% 53% 70% 30%;
+  background: radial-gradient(ellipse at 50% 52%, var(--ocean-light-color, rgb(130 209 224 / 40%)), transparent 69%);
+  animation: ocean-flow var(--ocean-ambient-period) ease-in-out infinite alternate;
+}
+.ocean-ambient i:nth-child(1) { top: -10%; left: -4%; --ocean-light-color: rgb(173 219 238 / 66%); }
+.ocean-ambient i:nth-child(2) { top: 27%; right: -18%; --ocean-light-color: rgb(135 209 226 / 43%); animation-delay: -16s; }
+.ocean-ambient i:nth-child(3) { bottom: -30%; left: 18%; --ocean-light-color: rgb(142 215 212 / 53%); animation-delay: -9s; }
+.ocean-ambient i:nth-child(4) { top: 14%; right: 9%; --ocean-light-color: rgb(255 255 251 / 85%); animation-delay: -21s; }
+.ocean-scene[data-scene="immersive"] .ocean-ambient i:nth-child(4) { top: 29%; right: -2%; }
+.ocean-caustics {
+  top: 29%; left: -6%;
+  width: 112%; height: 82%;
+  opacity: .13;
+  transform: translate(calc(var(--ocean-parallax-x, 0px) * .6), calc(var(--ocean-parallax-y, 0px) * .6));
+  mask-image: radial-gradient(ellipse at center, black, transparent 73%);
+  transition: opacity var(--ocean-spatial) var(--ocean-ease);
+}
+.ocean-scene[data-scene="immersive"] .ocean-caustics {
+  top: 45%; height: 58%; opacity: .65;
+  mask-image: linear-gradient(transparent, black 40% 81%, transparent);
+}
+.ocean-grain {
+  opacity: .11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.44' d='M0 0h120v120H0z'/%3E%3C/svg%3E");
+}
+
+@keyframes ocean-flow {
+  0% { transform: translate3d(-6%, -4%, 0) rotate(-8deg) scale(.91); opacity: .64; }
+  52% { transform: translate3d(8%, 7%, 0) rotate(9deg) scale(1.13, .93); opacity: 1; }
+  100% { transform: translate3d(-2%, 12%, 0) rotate(-11deg) scale(.94, 1.1); opacity: .79; }
+}
+
+/* L0/L1 are fixed behind the business shell. Dialogs use the browser top layer. */
+#app > :is(main, .demo) { position: relative; z-index: 2; }
+#app main :is(.panel, article, .ticket) { border-radius: var(--ocean-radius-card); }
+#app main :is(.panel, article) {
+  background: var(--ocean-surface-fallback);
+  border: 1px solid var(--ocean-border);
+  box-shadow: var(--ocean-inner-light), var(--ocean-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #app main :is(.panel, article) { background: var(--ocean-surface-dense); }
+  #app main .ocean-detail, #app main [data-ocean-nav] { backdrop-filter: blur(12px); }
+}
+
+#app main :is(h1, h2, h3) { color: var(--ocean-ink); }
+
+@media (max-width: 720px) {
+  .ocean-coast { width: 112%; }
+}
+
+@media print { .ocean-scene { display: none; } }

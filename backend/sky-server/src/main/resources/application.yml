@@ -1,0 +1,14 @@
+server:
+  port: ${FERRY_PORT:8080}
+
+spring:
+  application:
+    name: ferry-terminal
+  profiles:
+    active: ferry
+
+mybatis:
+  type-aliases-package: com.sky.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true

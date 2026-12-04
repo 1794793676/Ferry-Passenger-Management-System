@@ -1,0 +1,93 @@
+.check-workbench { display: grid; gap: var(--ocean-space-4); margin: 0; }
+.check-lead, .profile-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: var(--ocean-space-4); }
+.check-query { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) auto; gap: var(--ocean-space-3); align-items: end; padding: var(--ocean-space-4); border-radius: var(--ocean-radius-panel); }
+.check-query > .service-heading { grid-column: 1 / -1; }
+.service-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ocean-space-2); color: var(--ocean-deep); }
+.service-heading h2, .check-workbench h2, .profile-workspace h2 { margin: 0; font-size: var(--ocean-text-section); }
+.check-query label { display: grid; gap: var(--ocean-space-1); margin: 0; min-width: 0; font-size: var(--ocean-text-caption); font-weight: 650; }
+.check-query input, .check-query button { margin: 0; min-height: 50px; }
+.check-ticket-input { font-size: var(--ocean-text-card); }
+.check-counts__values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--ocean-space-3) 0 0; gap: var(--ocean-space-2); }
+.check-counts__values div { background: var(--ocean-surface-float); border-radius: var(--ocean-radius-control); padding: var(--ocean-space-2) var(--ocean-space-3); }
+.check-counts__values dt { color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+.check-counts__values dd { margin: 0; font-size: var(--ocean-text-section); color: var(--ocean-deep); font-weight: 750; }
+.check-results ul { display: grid; gap: var(--ocean-space-2); list-style: none; padding: 0; margin: var(--ocean-space-3) 0 0; }
+.check-results li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ocean-space-3); padding: var(--ocean-space-2) var(--ocean-space-3); border-radius: var(--ocean-radius-control); background: var(--ocean-surface-float); }
+.check-candidate { display: flex; flex: 1 1 18rem; flex-wrap: wrap; align-items: baseline; gap: var(--ocean-space-1) var(--ocean-space-3); min-width: 0; }
+.check-candidate span { color: var(--ocean-muted); font-size: var(--ocean-text-caption); }
+.check-code { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.check-records__table { margin-block: var(--ocean-space-3); }
+.check-records__table table { min-width: 610px; }
+.check-records__table td:first-child { white-space: nowrap; }
+.check-records__table .check-code { max-width: 18rem; }
+.check-success, .check-error, .service-error { border-radius: var(--ocean-radius-control); padding: var(--ocean-space-3) var(--ocean-space-4); display: flex; align-items: center; gap: var(--ocean-space-3); margin: 0; }
+.check-success { color: color-mix(in srgb, var(--ocean-success) 85%, var(--ocean-ink)); overflow: clip; animation: check-rise var(--ocean-spatial) var(--ocean-spring) both; }
+.check-success p { margin: 0; font-size: var(--ocean-text-caption); }
+.check-success svg { inline-size: var(--ocean-space-8); block-size: var(--ocean-space-8); flex: none; background: color-mix(in srgb, var(--ocean-success) 16%, var(--ocean-white)); border-radius: var(--ocean-radius-pill); }
+.check-success svg path { stroke-dasharray: 1; animation: check-draw var(--ocean-spatial) var(--ocean-ease) both; }
+.check-success::before { background: radial-gradient(ellipse at 2% 48%, color-mix(in srgb, var(--ocean-success) 24%, var(--ocean-white)), transparent 65%); animation: check-glow var(--ocean-spatial) var(--ocean-ease) both; }
+.check-error, .service-error { color: color-mix(in srgb, var(--ocean-error) 75%, var(--ocean-ink)); }
+.check-error { animation: check-warn var(--ocean-spatial) var(--ocean-ease) both; }
+@keyframes check-draw { from { stroke-dashoffset: 1; } }
+@keyframes check-rise { from { opacity: .28; scale: .99; translate: 0 6px; } }
+@keyframes check-glow { from { opacity: .82; scale: .95; } to { opacity: .34; scale: 1.02; } }
+@keyframes check-warn { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ocean-error) 42%, transparent); } to { box-shadow: var(--ocean-inner-light), var(--ocean-shadow); } }
+
+.notice-toolbar { display: flex; align-items: center; justify-content: space-between; padding: var(--ocean-space-3) var(--ocean-space-4); color: var(--ocean-muted); }
+.notice-toolbar button, .notice-card button, .profile-workspace button { margin: 0; }
+.notice-list { display: grid; gap: var(--ocean-space-3); margin-block: var(--ocean-space-4); }
+#app main .notice-list article.notice-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  gap: var(--ocean-space-3); margin: 0; padding: var(--ocean-space-4);
+  transition: background-color var(--ocean-normal) var(--ocean-ease), box-shadow var(--ocean-normal) var(--ocean-ease);
+}
+@supports (backdrop-filter: blur(1px)) {
+  #app main .notice-list article.notice-card--read { background-color: var(--ocean-surface); }
+}
+.notice-card__icon, .profile-avatar { display: grid; place-items: center; inline-size: var(--ocean-space-10); block-size: var(--ocean-space-10); border-radius: var(--ocean-radius-control); background: var(--ocean-gradient-action); color: var(--ocean-white); }
+.notice-card--read .notice-card__icon { background: var(--ocean-surface-dense); color: var(--ocean-muted); }
+.notice-card__body { min-width: 0; }
+.notice-card__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ocean-space-2); }
+.notice-card__header h2 { margin: 0; font-size: var(--ocean-text-card); }
+.notice-card p { margin: var(--ocean-space-1) 0; overflow-wrap: anywhere; color: var(--ocean-ink); }
+.notice-card time { font-size: var(--ocean-text-caption); color: var(--ocean-muted); }
+.notice-move { transition: transform var(--ocean-normal) var(--ocean-ease); }
+.service-loading { margin-block: var(--ocean-space-3); }
+.service-empty { border-radius: var(--ocean-radius-panel); }
+
+.profile-identity__hero { display: flex; align-items: center; gap: var(--ocean-space-3); margin-block-end: var(--ocean-space-4); }
+.profile-avatar { inline-size: var(--ocean-space-16); block-size: var(--ocean-space-16); font-size: var(--ocean-text-section); font-weight: 700; }
+.profile-facts { margin-block-end: var(--ocean-space-4); }
+.profile-setting { display: grid; grid-template-columns: auto 1fr auto; gap: var(--ocean-space-3); align-items: center; padding-block: var(--ocean-space-2); border-block-end: 1px solid var(--ocean-line); }
+.profile-setting > svg { color: var(--ocean-deep); }
+.profile-setting:last-child { border: 0; padding-block-end: 0; }
+
+.counter-list { display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 2fr); align-items: start; gap: var(--ocean-space-4); }
+.counter-list .journey-search__controls { grid-template-columns: 1fr; }
+.counter-list .journey-results { margin: 0; }
+.counter-list .journey-pages { grid-column: 2; margin-block: 0; }
+.counter-list .journey-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 1fr)); }
+.ocean-scene[data-ocean-quiet] .ocean-ambient i { animation: none; opacity: .68; }
+.ocean-scene[data-ocean-quiet] .ocean-ambient { transform: none; }
+.ocean-scene[data-ocean-quiet] .ocean-caustics { opacity: .065; }
+
+@media (max-width: 1120px) {
+  .counter-list { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.8fr); }
+  .check-query { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .check-query button { justify-self: start; }
+}
+@media (max-width: 800px) {
+  .check-lead, .profile-workspace, .counter-list { grid-template-columns: minmax(0, 1fr); }
+  .counter-list .journey-pages { grid-column: 1; }
+  .counter-list .journey-search__controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .check-query { grid-template-columns: minmax(0, 1fr); }
+  #app main .notice-list article.notice-card { grid-template-columns: auto minmax(0, 1fr); }
+  .notice-card button { grid-column: 2; justify-self: end; }
+  .profile-facts { grid-template-columns: minmax(0,1fr); }
+}
+:root[data-ocean-motion="paused"] :is(.check-success, .check-success path, .check-error),
+:root[data-ocean-motion="paused"] .check-success::before { animation-play-state: paused; }
+:root[data-ocean-motion="reduced"] :is(.check-success, .check-success path, .check-error),
+:root[data-ocean-motion="reduced"] .check-success::before { animation: none; }
