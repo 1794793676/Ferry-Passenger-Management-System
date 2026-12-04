@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { init, use, type ECharts } from "echarts/core";
-import { BarChart, LineChart, PieChart } from "echarts/charts";
+import { BarChart, LineChart, PieChart, type BarSeriesOption, type LineSeriesOption } from "echarts/charts";
 import { GridComponent, LegendComponent, TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import type { EChartsOption } from "echarts";
@@ -69,7 +69,7 @@ function options(el: HTMLElement): EChartsOption {
     grid: { left: horizontal ? 114 : 56, right: 16, top: 14, bottom: definition.kind === "columns" ? 54 : 34 },
     xAxis: horizontal ? value : category,
     yAxis: horizontal ? category : value,
-    series: definition.fields.map((field, index) => {
+    series: definition.fields.map((field, index): BarSeriesOption | LineSeriesOption => {
       const name = reportLabels[field];
       if (definition.kind === "area") return {
         type: "line", name, data: values[index], symbol: "circle", symbolSize: 7, smooth: false,

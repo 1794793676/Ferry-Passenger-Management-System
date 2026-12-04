@@ -11,9 +11,9 @@
   pointer-events: none;
 }
 :is(.ocean-glass, [data-ocean-light])::before {
-  opacity: .64;
-  border: 1px solid rgb(255 255 255 / 48%);
-  background: radial-gradient(ellipse at var(--ocean-light-x, 28%) var(--ocean-light-y, 0%), rgb(255 255 255 / 55%), transparent 61%);
+  opacity: .56;
+  border: 1px solid rgb(255 255 255 / 42%);
+  background: radial-gradient(ellipse at var(--ocean-light-x, 28%) var(--ocean-light-y, 0%), rgb(255 255 255 / 39%), transparent 59%);
   transition: opacity var(--ocean-micro) var(--ocean-ease);
 }
 :is(.ocean-glass, [data-ocean-light])::after {
@@ -26,11 +26,12 @@
 }
 @supports ((filter: url("#ocean-surface-displacement")) and (mask-composite: exclude)) {
   :root[data-ocean-motion="active"] :is(.ocean-glass--float, [data-ocean-refraction])::after {
-    padding: 5px;
+    padding: 2px;
     background:
-      repeating-linear-gradient(153deg, transparent 0 5px, rgb(255 255 255 / 70%) 7px, transparent 11px),
-      radial-gradient(ellipse at var(--ocean-light-x, 18%) var(--ocean-light-y, 0%), var(--ocean-white), transparent 60%),
-      linear-gradient(155deg, var(--ocean-refract), transparent 41%, rgb(76 156 191 / 42%));
+      radial-gradient(ellipse at var(--ocean-light-x, 18%) var(--ocean-light-y, 0%), rgb(255 255 255 / 86%), transparent 61%),
+      linear-gradient(152deg, rgb(255 255 255 / 92%), transparent 40% 65%, rgb(99 180 208 / 36%));
+  }
+  :root[data-ocean-motion="active"] :is(.ocean-glass--float, [data-ocean-refraction])[data-ocean-lit]::after {
     filter: url("#ocean-surface-displacement");
   }
 }

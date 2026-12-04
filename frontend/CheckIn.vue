@@ -197,7 +197,7 @@ function resetLookup(resetSailing = false) {
       <GlassTable v-if="records.length" label="检票记录" class="check-records__table">
         <thead><tr><th scope="col">检票时间</th><th scope="col">乘客</th><th scope="col">座位</th><th scope="col">票号</th><th scope="col">检票员</th></tr></thead>
         <tbody><tr v-for="r in records" :key="r.ticketNo">
-          <td>{{ r.checkedAt?.replace("T", " ") }}</td><td data-check-private>{{ r.passengerName }}</td><td>{{ r.seatNo }}</td>
+          <td><time :datetime="r.checkedAt">{{ r.checkedAt?.replace("T", " ").slice(0, 19) }}</time></td><td data-check-private>{{ r.passengerName }}</td><td>{{ r.seatNo }}</td>
           <td class="check-code" data-check-private>{{ r.ticketNo }}</td><td data-check-private>{{ r.inspectorName }}</td>
         </tr></tbody>
       </GlassTable>

@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { randomInt } = require("node:crypto");
 const { chromium } = require("playwright-core");
 
 const base = process.env.OCEAN_APP_URL || "http://127.0.0.1:5173";
@@ -69,8 +70,10 @@ async function goList(page, target, label) {
 }
 
 async function openOrder(page, order) {
+  const trigger = page.locator("article").filter({ hasText: order.orderNo }).getByRole("button", { name: "详情" });
+  await trigger.waitFor();
   const detail = wait(page, "/orders/" + order.id);
-  await page.locator("article").filter({ hasText: order.orderNo }).getByRole("button", { name: "详情" }).click();
+  await trigger.click();
   const data = (await (await detail).json()).data;
   await enabled(page);
   return data;
@@ -180,9 +183,10 @@ async function checkOrders(page) {
   const trip = future.find(item => future.some(other => item.id !== other.id && item.routeId === other.routeId && item.routeName === other.routeName));
   const alternative = future.find(item => item.id !== trip?.id && item.routeId === trip?.routeId && item.routeName === trip?.routeName);
   assert.ok(trip && alternative, "需要同一路线的两个可改签班次");
-  const stale = await setupOrder(page, trip, "0401");
-  const toCancel = await setupOrder(page, trip, "0402");
-  const original = await setupOrder(page, trip, "0403");
+  const firstIdentity = randomInt(2000, 8000);
+  const stale = await setupOrder(page, trip, String(firstIdentity));
+  const toCancel = await setupOrder(page, trip, String(firstIdentity + 1));
+  const original = await setupOrder(page, trip, String(firstIdentity + 2));
   const requests = [];
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -294,8 +298,13 @@ async function checkOrders(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await screenshot(page, "ticket-mobile", true);
   response = wait(page, "/tickets/" + ticketNumber + "/print");
+  const printable = page.context().waitForEvent("page");
   await button(page, "打开打印版").click();
   assert.equal((await response).status(), 200);
+  const printPage = await printable;
+  await printPage.getByText("二维码占位").first().waitFor();
+  await printPage.close();
+  await page.bringToFront();
   await enabled(page);
   if (!baseline) {
     await page.emulateMedia({ media: "print" });

@@ -23,6 +23,7 @@ const mobile = ref(narrow.matches);
 const tablet = ref(medium.matches);
 const scrolled = ref(false);
 const drawer = ref(false);
+const stickyHeader = ref<HTMLElement>();
 const compactPreference = ref<boolean | null>(null);
 const compact = computed(() => compactPreference.value ?? tablet.value);
 const notices = computed(() => props.entries.find(entry => entry.path === "/notices"));
@@ -55,11 +56,26 @@ onUnmounted(() => {
   window.removeEventListener("scroll", syncScroll);
 });
 watch(mobile, (value) => { if (!value) drawer.value = false; });
+watch(stickyHeader, (header, _, onCleanup) => {
+  if (!header) return;
+  const root = document.documentElement;
+  const updateClearance = () => {
+    const gutter = Number.parseFloat(getComputedStyle(header).top) || 0;
+    root.style.setProperty("--app-sticky-clearance", `${header.offsetHeight + gutter * 2}px`);
+  };
+  const size = new ResizeObserver(updateClearance);
+  size.observe(header);
+  updateClearance();
+  onCleanup(() => {
+    size.disconnect();
+    root.style.removeProperty("--app-sticky-clearance");
+  });
+}, { flush: "post" });
 </script>
 
 <template>
   <div class="app-shell" :class="[passenger ? 'app-shell--passenger' : 'app-shell--desk', { 'app-shell--compact': !passenger && compact }]">
-    <header v-if="passenger" class="app-passenger-bar ocean-glass ocean-glass--float" :class="{ 'app-shell--scrolled': scrolled }"
+    <header v-if="passenger" ref="stickyHeader" class="app-passenger-bar ocean-glass ocean-glass--float" :class="{ 'app-shell--scrolled': scrolled }"
       data-ocean-light data-ocean-refraction>
       <OceanBrand />
       <AppNavigation :entries="entries" :active="active" passenger @select="select" />
@@ -77,7 +93,7 @@ watch(mobile, (value) => { if (!value) drawer.value = false; });
     </aside>
 
     <div class="app-shell__body">
-      <header v-if="!passenger" class="app-work-top ocean-glass ocean-glass--float" :class="{ 'app-shell--scrolled': scrolled }">
+      <header v-if="!passenger" ref="stickyHeader" class="app-work-top ocean-glass ocean-glass--float" :class="{ 'app-shell--scrolled': scrolled }">
         <button v-if="mobile" class="app-icon-button" type="button" aria-label="打开导航" :aria-expanded="drawer" @click="drawer = true">
           <Menu class="ocean-icon" aria-hidden="true" />
         </button>

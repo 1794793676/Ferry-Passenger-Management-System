@@ -1,3 +1,5 @@
+html { scroll-padding-block-start: var(--app-sticky-clearance, 0px); }
+
 .app-shell {
   --app-gutter: clamp(var(--ocean-space-3), 1.7vw, var(--ocean-space-6));
   --app-rail: 232px;
@@ -17,6 +19,10 @@
 }
 .app-shell--desk.app-shell--compact { grid-template-columns: var(--app-compact-rail) minmax(0, 1fr); }
 .app-shell__body { min-inline-size: 0; }
+.app-shell--desk :is(.manage-page, .reports-workspace) .ocean-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 
 .app-passenger-bar, .app-sidebar, .app-work-top {
   border-radius: var(--ocean-radius-float);
@@ -30,7 +36,7 @@
   transition: background-color var(--ocean-normal) var(--ocean-ease), box-shadow var(--ocean-normal) var(--ocean-ease);
 }
 .app-passenger-bar.app-shell--scrolled, .app-work-top.app-shell--scrolled {
-  --glass-fill: var(--ocean-surface-dense);
+  --glass-fill: color-mix(in srgb, var(--ocean-surface-float), var(--ocean-surface-dense));
   --glass-shadow: var(--ocean-shadow-float);
 }
 
@@ -168,6 +174,7 @@
 #app .app-navigation--compact .app-navigation__item { justify-content: center; padding-inline: var(--ocean-space-1); }
 .app-navigation--compact .app-navigation__group + .app-navigation__group { border-block-start: 1px solid var(--ocean-line); padding-block-start: var(--ocean-space-2); }
 .app-navigation--passenger { display: grid; justify-self: center; }
+#app .app-passenger-bar .app-navigation--passenger { background: rgb(255 255 255 / 15%); }
 .app-navigation--passenger .app-navigation__group { display: flex; }
 .app-navigation__hint { position: fixed; z-index: 1700; translate: 0 -50%; pointer-events: none; padding: var(--ocean-space-1) var(--ocean-space-3); border-radius: var(--ocean-radius-small); color: var(--ocean-ink); font-size: var(--ocean-text-caption); white-space: nowrap; }
 
