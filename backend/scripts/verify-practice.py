@@ -1,6 +1,6 @@
 """Run only against the local practice database. Creates synthetic records."""
-import requests,os,secrets,datetime as dt,json,pathlib
-base='http://127.0.0.1:8082/api'
+import requests,os,secrets,datetime as dt,json
+base=os.environ.get('FERRY_TEST_BASE', 'http://127.0.0.1:8082/api')
 tag=secrets.token_hex(3)
 pw='Demo!'+secrets.token_hex(10)
 def call(t,p,b=None,m=None,status=200):
@@ -27,9 +27,10 @@ for i in range(2):
  call(a,f'/admin/sailings/{s}/publish',{})
  ids.append(s)
 x,y=ids
-path=pathlib.Path.home()/'projects/.ferry-db/ui-test.json'
-path.touch(mode=0o600,exist_ok=True)
-path.write_text(json.dumps(dict(tag=tag,password=pw,ids=ids)))
+fixture=os.environ.get('FERRY_TEST_FIXTURE')
+if fixture:
+ with os.fdopen(os.open(fixture, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w') as output:
+  json.dump(dict(tag=tag,password=pw,ids=ids),output)
 def seats(s):return call(p,f'/sailings/{s}')['seats']
 print('班次',list(call(p,f'/sailings/{x}')))
 def buy(i,counter=False):

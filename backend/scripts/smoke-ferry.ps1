@@ -2,6 +2,10 @@ param([switch]$RedisFallback)
 
 $ErrorActionPreference='Stop'
 if (-not $env:FERRY_DB_PASSWORD) { $env:FERRY_DB_PASSWORD=Read-Host '测试实例 MySQL 密码' -MaskInput }
+if (-not $env:FERRY_DB_HOST) { $env:FERRY_DB_HOST='127.0.0.1' }
+if ($env:FERRY_DB_HOST -notin @('localhost','127.0.0.1')) { throw '只允许连接独立的本机测试 MySQL 实例' }
+if (-not $env:FERRY_DB_PORT) { $env:FERRY_DB_PORT='3306' }
+if (-not $env:FERRY_DB_USER) { $env:FERRY_DB_USER='root' }
 $env:MYSQL_PWD=$env:FERRY_DB_PASSWORD
 $env:FERRY_JWT_SECRET=[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 $env:FERRY_ADMIN_PASSWORD='FerryQa!'+[Guid]::NewGuid().ToString('N')
@@ -19,7 +23,8 @@ if ($port -in [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties
 if ($RedisFallback -and 23179 -in [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port) {
     throw 'Redis 降级测试端口 23179 已被使用'
 }
-$mysql=@('--protocol=TCP','-h','localhost','-P','3306','-u','root','--default-character-set=utf8mb4','--batch','-N')
+$mysql=@('--no-defaults','--protocol=TCP','-h',$env:FERRY_DB_HOST,'-P',$env:FERRY_DB_PORT,'-u',$env:FERRY_DB_USER,
+  '--default-character-set=utf8mb4','--batch','-N',"--init-command=SET SESSION time_zone = '+08:00'")
 $OutputEncoding=[Text.UTF8Encoding]::new($false)
 function SQL([string]$sql){
   $res=mysql @mysql $db -e $sql
@@ -73,17 +78,27 @@ function Purchase([long]$sailing,$passengers,[string]$token){
 $log='sky-server/target/operations-qa.out.log'
 $err='sky-server/target/operations-qa.err.log'
 $proc=$null
+$created=$false
 try{
+  $existing=mysql @mysql -e "SELECT 1 FROM information_schema.schemata WHERE schema_name='$db'"
+  if($LASTEXITCODE -ne 0 -or $existing){throw '无法确认新测试库可用'}
+  mysql @mysql -e "CREATE DATABASE $db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
+  if($LASTEXITCODE -ne 0){throw '无法建立测试库'}
+  $created=$true
   foreach($file in Get-ChildItem 'sky-server/src/main/resources/db/ferry/*.sql' | Sort-Object Name){
     ApplyMigration $file
   }
   $javaSettings = java -XshowSettings:properties -version 2>&1 | Out-String
   $javaHome = [regex]::Match($javaSettings,'(?m)^\s*java\.home\s*=\s*([^\r\n]+)').Groups[1].Value.Trim()
   if (!$javaHome) { throw '无法确定 Java 运行时目录' }
-  $java = Join-Path $javaHome 'bin/java.exe'
-  $proc=Start-Process -FilePath $java -ArgumentList '-Dfile.encoding=UTF-8','-jar','sky-server/target/sky-server-1.0-SNAPSHOT.jar',"--server.port=$port",'--server.address=127.0.0.1','--ferry.sweep.delay-ms=1000' -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError $err
+  $java = Join-Path $javaHome $(if($IsWindows){'bin/java.exe'}else{'bin/java'})
+  $startOptions=@{FilePath=$java; ArgumentList=@('-Dfile.encoding=UTF-8','-jar','sky-server/target/sky-server-1.0-SNAPSHOT.jar',
+    "--server.port=$port",'--server.address=127.0.0.1','--ferry.sweep.delay-ms=1000'); PassThru=$true;
+    RedirectStandardOutput=$log; RedirectStandardError=$err}
+  if($IsWindows){$startOptions.WindowStyle='Hidden'}
+  $proc=Start-Process @startOptions
   $ready=$false
-  for($i=0;$i -lt 25;$i++){
+  for($i=0;$i -lt 60;$i++){
     if($proc.HasExited){break}
     try { $json=Invoke-WebRequest -Uri "$base/v2/api-docs" -TimeoutSec 1 -SkipHttpErrorCheck
       if($json.StatusCode -eq 200 -and (SQL "SELECT COUNT(*) FROM ferry_user WHERE username='qa_admin'") -eq '1'){$ready=$true;break}
@@ -99,7 +114,7 @@ try{
   Verify 'Swagger documents the archived sailing filter' ('archived' -in $spec.paths.'/api/admin/sailings'.get.parameters.name)
   $null=Call GET '/doc.html'
   $policy=SQL 'SELECT CONCAT_WS(''/'',selection_minutes,payment_minutes,max_tickets) FROM booking_policy WHERE id=1'
-  Verify 'HTML 3/15/5 rule' ($policy -eq '3/15/5')
+  Verify 'Practice five-minute selection and payment; five tickets' ($policy -eq '5/5/5')
   $admin=Login $env:FERRY_ADMIN_USERNAME $env:FERRY_ADMIN_PASSWORD
   $null=Call POST '/api/auth/register' (Reg 'qa_passenger' 4)
   $null=Call POST '/api/auth/register' (Reg 'qa_other' 5)
@@ -410,6 +425,11 @@ try{
   $null=Call POST "/api/orders/$($heldOrder.id)/cancel" $null $pass
   $null=Call PUT "/api/admin/routes/$chainRoute" @{
     name=$chainName;originPort='测试北港';destinationPort='测试南港';durationMinutes=90
+  } $admin 409
+  $originalRoute=(Call GET "/api/admin/routes/$chainRoute" $null $admin).data
+  $null=Call PUT "/api/admin/routes/$chainRoute" @{
+    name=$originalRoute.name;originPort=$originalRoute.originPort;destinationPort=$originalRoute.destinationPort;
+    durationMinutes=$originalRoute.durationMinutes;description='改价回归，航程资料保持原值'
   } $admin
   $null=Call PUT $pricingPath $pricingPayload $admin
   $repriced=(Call GET $pricingPath $null $admin).data
@@ -451,5 +471,5 @@ try{
   throw
 } finally {
   if($proc -and !$proc.HasExited){Stop-Process -Id $proc.Id; $null=$proc.WaitForExit(3000)}
-  if($db -match '^ferry_qa_[0-9a-f]{10}$'){mysql @mysql -e "DROP DATABASE IF EXISTS $db" | Out-Null}
+  if($created -and $db -match '^ferry_qa_[0-9a-f]{10}$'){mysql @mysql -e "DROP DATABASE IF EXISTS $db" | Out-Null}
 }

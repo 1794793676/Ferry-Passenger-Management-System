@@ -5,6 +5,9 @@ spring:
       url: jdbc:mysql://${FERRY_DB_HOST:localhost}:${FERRY_DB_PORT:3306}/${FERRY_DB_NAME:ferry_terminal}?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
       username: ${FERRY_DB_USER:root}
       password: ${FERRY_DB_PASSWORD:}
+      # Inventory views compare Shanghai-local DATETIME deadlines with CURRENT_TIMESTAMP.
+      connection-init-sqls:
+        - "SET SESSION time_zone = '+08:00'"
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
