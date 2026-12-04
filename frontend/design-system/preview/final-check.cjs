@@ -8,7 +8,12 @@ const output = process.env.OCEAN_FINAL_OUTPUT;
 const baseline = process.env.OCEAN_FINAL_BASELINE;
 const desktop = { width: 1440, height: 960 };
 const mobile = { width: 390, height: 844 };
-const [admin, clerk, passenger] = ["ferry_admin", process.env.OCEAN_TEST_CLERK, process.env.OCEAN_TEST_PASSENGER];
+const [admin, clerk, passenger] = [process.env.OCEAN_TEST_ADMIN || "ferry_admin", process.env.OCEAN_TEST_CLERK, process.env.OCEAN_TEST_PASSENGER];
+const passwords = {
+  admin: process.env.FERRY_ADMIN_PASSWORD,
+  clerk: process.env.OCEAN_TEST_CLERK_PASSWORD || process.env.OCEAN_TEST_PASSWORD,
+  passenger: process.env.OCEAN_TEST_PASSENGER_PASSWORD || process.env.OCEAN_TEST_PASSWORD,
+};
 const redact = `[data-account-private], [data-order-private], [data-manage-private],
   [data-check-private], [data-notice-private] { visibility: hidden !important; }
   input, textarea { color: transparent !important; -webkit-text-fill-color: transparent !important; caret-color: transparent !important; }`;
@@ -21,9 +26,14 @@ async function check() {
     const captures = [];
     const errors = [];
     let step = "public";
-    page.on("pageerror", error => errors.push(error.name));
+    const redactError = value => value.replace(/[\da-f]{24,}/gi, "[redacted]");
+    page.on("pageerror", error => errors.push({ step, type: error.name, text: redactError(error.message) }));
     page.on("console", message => {
-      if (["warning", "error"].includes(message.type())) errors.push(message.type());
+      if (["warning", "error"].includes(message.type())) {
+        const source = message.location().url;
+        errors.push({ step, type: message.type(), text: redactError(message.text()),
+          source: source ? redactError(new URL(source, base).pathname) : "" });
+      }
     });
     page.on("response", response => {
       const url = new URL(response.url());
@@ -61,7 +71,7 @@ async function check() {
       assert.ok(username);
       const extrasReady = extras.map(wait);
       await page.getByLabel("用户名", { exact: true }).fill(username);
-      await page.getByLabel("密码", { exact: true }).fill(role === "admin" ? process.env.FERRY_ADMIN_PASSWORD : process.env.OCEAN_TEST_PASSWORD);
+      await page.getByLabel("密码", { exact: true }).fill(passwords[role]);
       const data = await action(role, first, () => button("登录").click());
       await Promise.all(extrasReady);
       await settle();
@@ -171,4 +181,4 @@ async function check() {
   }
 }
 
-check().catch(error => { console.error(error.message); process.exitCode = 1; });
+check().catch(error => { console.error(error.stack); process.exitCode = 1; });

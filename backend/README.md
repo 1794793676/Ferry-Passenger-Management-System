@@ -44,7 +44,7 @@ java -jar sky-server/target/sky-server-1.0-SNAPSHOT.jar
 
 ## 自动联调
 
-从项目根目录执行 `pwsh -File scripts/smoke-ferry.ps1`。脚本使用打包后的 JAR 和本机 MySQL，自动建一个独立测试库，运行登录鉴权、并发锁座、退改签、检票和报表测试，结束后清理测试库。
+在 `backend/` 执行 `pwsh -NoProfile -File scripts/smoke-ferry.ps1`。用 `FERRY_DB_PORT`、`FERRY_DB_USER` 和 `FERRY_DB_PASSWORD` 指向专用本机测试实例。脚本使用打包后的 JAR，自动建一个独立测试库，运行登录鉴权、并发锁座、退改签、检票和报表测试，结束后清理本次创建的测试库。
 
 ## 实践要求修订
 
@@ -52,4 +52,4 @@ java -jar sky-server/target/sky-server-1.0-SNAPSHOT.jar
 
 执行 mvn test 可验证退款精确边界，mvn package 完成构建。数据库实践材料见 [数据库实践报告](docs/数据库应用实践报告.md)、[需求覆盖审查](docs/需求覆盖审查.md)和[数据库目录](../database/)。[验证结果](docs/验证结果.md)记录历史执行结果。
 
-scripts/verify-accounts.py 和 verify-practice.py 默认访问本机 8082，需先启动独立练习实例并设置 FERRY_ADMIN_PASSWORD。脚本会写入虚构记录，verify-practice.py 需实际等待约五分钟。其中测试账号仅保存在 WSL 私有目录，不属于交付材料。换机请按[数据库初始化说明](../database/README.md)设置专用测试库。
+`scripts/verify-accounts.py` 和 `scripts/verify-practice.py` 默认访问本机 8082，可用 `FERRY_TEST_BASE` 指定隔离的 API 地址。先启动独立练习实例并设置 `FERRY_ADMIN_PASSWORD`。脚本写入虚构记录，支付超时验证需实际等待约五分钟。如需将当次创建的账号接入旧浏览器脚本，用 `FERRY_TEST_FIXTURE` 指向私有目录中尚不存在的文件。换机请按[数据库初始化说明](../database/README.md)设置专用测试库。

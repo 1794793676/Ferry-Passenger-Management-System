@@ -499,7 +499,7 @@ const sceneMode = computed(() => !presentingApp.value || (user.value?.role === "
   ? "immersive" : "abstract");
 const sailingList = computed(() => page.value === "/sailings" && !detail.value);
 const counterList = computed(() => sailingList.value && user.value?.role !== "PASSENGER");
-const quietWorkspace = computed(() => Boolean(user.value && user.value.role !== "PASSENGER" && ["/sailings", "/check-ins"].includes(page.value)));
+const quietWorkspace = computed(() => Boolean(user.value && user.value.role !== "PASSENGER"));
 const journeyHome = computed(() => sailingList.value && user.value?.role === "PASSENGER" && !exchange.value);
 const adminOrders = computed(() => user.value?.role === "ADMIN" && page.value === "/orders");
 const orderPassengerSummary = computed(() => rows.value.some(row => row.passengerName || row.tickets?.length));
@@ -513,7 +513,7 @@ const pageLayout = computed(() => {
   if (page.value === "/sailings" && detail.value) return "booking";
   if (page.value.includes("reports")) return "bento";
   if (user.value?.role === "PASSENGER") return "immersive";
-  if (page.value.startsWith("/admin/") || page.value === "/orders" || page.value === "/check-ins") return "wide";
+  if (counterList.value || page.value.startsWith("/admin/") || page.value === "/orders" || page.value === "/check-ins") return "wide";
   return "standard";
 });
 const oceanRoute = computed(() => presentingApp.value ? page.value : "public");
@@ -522,13 +522,14 @@ const sharedCard = (row: { id?: number; ticketNo?: string }) => {
   if (["/sailings", "/orders"].includes(page.value) && row.id != null) return `${page.value}:${row.id}`;
 };
 let motionRevision = 0;
-watch([oceanRoute, register, () => detail.value?.id, () => detail.value?.ticketNo], ([route, , id], [previous, , previousId]) => {
+watch([oceanRoute, register, () => detail.value?.id, () => detail.value?.ticketNo], ([route, , id, ticket], [previous, , previousId, previousTicket]) => {
   if (route !== previous || id !== previousId) paidOrder.value = undefined;
   const snapshot = captureOceanView(previous);
   const revision = ++motionRevision;
   void nextTick(() => {
     if (revision !== motionRevision) return;
-    if ((route === "/sailings" || route === "/orders" || route === "/tickets") && previous === route && id != null && previousId == null) window.scrollTo(0, 0);
+    const openedDetail = (id != null && id !== previousId) || (ticket != null && ticket !== previousTicket);
+    if (route !== previous || openedDetail) window.scrollTo(0, 0);
     showOceanView(snapshot, route);
   });
 });
@@ -761,7 +762,7 @@ watch([oceanRoute, register, () => detail.value?.id, () => detail.value?.ticketN
           <p v-if="listingError" class="service-error ocean-glass ocean-glass--dense" role="alert"><Warning class="ocean-icon" aria-hidden="true" />{{ listingError }}</p>
           <TransitionGroup tag="div" name="notice" class="notice-list" aria-label="消息列表">
             <GlassPanel v-for="r in rows" :key="r.id" as="article" material="dense" class="notice-card"
-              :class="{ 'notice-card--read': r.readAt }" data-ocean-light data-ocean-refraction data-ocean-stagger>
+              :class="{ 'notice-card--read': r.readAt }" data-ocean-light data-ocean-refraction>
               <div class="notice-card__icon" aria-hidden="true"><Bell class="ocean-icon" /></div>
               <div class="notice-card__body">
                 <div class="notice-card__header"><h2>{{ r.title || "通知" }}</h2>

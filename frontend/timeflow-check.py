@@ -12,7 +12,7 @@ import requests
 
 s = requests.Session()
 s.trust_env = False
-base = 'http://127.0.0.1:5173/api'
+base = os.environ.get('FERRY_TEST_BASE', 'http://127.0.0.1:5173/api')
 
 
 def api(t, method, path, data=None, expected=200):

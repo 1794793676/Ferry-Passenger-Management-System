@@ -4,6 +4,8 @@ import { createCaustics } from "./caustics";
 
 const props = defineProps<{ mode: "immersive" | "abstract"; composition?: "auth" | "journey"; quiet?: boolean }>();
 const canvas = ref<HTMLCanvasElement>();
+const photoReady = ref(false);
+const ferryPhoto = new URL("./assets/bay-ferry.webp", import.meta.url).href;
 let cleanup = () => {};
 
 onMounted(() => {
@@ -55,7 +57,8 @@ onUnmounted(() => cleanup());
 </script>
 
 <template>
-  <div class="ocean-scene" :data-scene="mode" :data-ocean-composition="composition" :data-ocean-quiet="quiet || undefined" aria-hidden="true">
+  <div class="ocean-scene" :data-scene="mode" :data-ocean-composition="composition" :data-ocean-quiet="quiet || undefined"
+    :data-ocean-photo="photoReady && mode === 'immersive' || undefined" aria-hidden="true">
     <div class="ocean-scene-sea"></div>
     <div class="ocean-scene-air"></div>
     <svg class="ocean-coast" :viewBox="composition === 'journey' ? '0 145 1440 510' : '0 0 1440 900'"
@@ -89,6 +92,8 @@ onUnmounted(() => cleanup());
         <path fill="none" stroke="#f6ffff" stroke-opacity=".75" stroke-width="2" d="M342 525c137 3 239 4 300-8"/>
       </g>
     </svg>
+    <img v-if="mode === 'immersive'" class="ocean-scene-photo" :src="ferryPhoto" alt="" decoding="async"
+      @load="photoReady = true" @error="photoReady = false" />
     <div class="ocean-ambient"><i></i><i></i><i></i><i></i></div>
     <div class="ocean-sun-trail"></div>
     <canvas ref="canvas" class="ocean-caustics"></canvas>
