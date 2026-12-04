@@ -85,7 +85,8 @@ async function run() {
         await settle();
         const metrics = await page.evaluate(() => {
           const nav = document.querySelector(".app-passenger-bar, .app-work-top");
-          const rows = [...document.querySelectorAll(".journey-card")].map(node => node.getBoundingClientRect());
+          const cards = [...document.querySelectorAll(".journey-card")];
+          const firstRow = cards.filter(card => card.offsetTop === cards[0]?.offsetTop);
           const detail = document.querySelector(".booking-workspace");
           const heading = detail && document.querySelector("main h1");
           const back = detail?.querySelector("button");
@@ -94,9 +95,8 @@ async function run() {
           const results = document.querySelector(".counter-list .journey-results");
           return {
             overflow: document.documentElement.scrollWidth - innerWidth,
-            firstRowColumns: rows.filter(rect => Math.abs(rect.top - rows[0].top) < 2).length,
-            firstRowBottom: Math.round(Math.max(0, ...rows.filter(rect => Math.abs(rect.top - rows[0].top) < 2)
-              .map(rect => rect.bottom))),
+            firstRowColumns: firstRow.length,
+            firstRowBottom: Math.round(Math.max(0, ...firstRow.map(card => card.getBoundingClientRect().bottom))),
             filterWidth: Math.round(filter?.getBoundingClientRect().width ?? 0),
             resultGap: Math.round(results ? document.querySelector("main").getBoundingClientRect().right
               - results.getBoundingClientRect().right : 0),

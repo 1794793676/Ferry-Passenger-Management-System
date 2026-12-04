@@ -1,6 +1,6 @@
 # 海渡客运最终测试矩阵
 
-运行记录和截图位于执行环境的 `/workspace/scratch/ferry-final/`。仓库内浏览器脚本使用 Playwright Core 与 Chromium，涉及写入的检查均连接独立测试库或演示副本。
+运行记录和截图位于执行环境的 `/workspace/scratch/ferry-final/`。仓库内浏览器脚本使用 Playwright Core 与 Chromium。Firefox ESR 追加检查通过 WebDriver BiDi 完成。涉及写入的检查均连接独立测试库或演示副本。
 
 | 编号 | 检查 | 预期 | 实际 | 状态 | 证据 |
 | --- | --- | --- | --- | --- | --- |
@@ -15,12 +15,13 @@
 | DB-01 | 约束及真实库一致性 | 主外键、唯一约束、票、座、检票和密码一致 | 回归库 14 张业务表、2 个视图、22 个外键、19 个唯一约束、11 个 CHECK，五项违规检查均为 0。演示库排班、港口衔接和库存关联检查均为 0 | Verified | `database-final.log`、`demo-final-audit.log` |
 | VIS-01 | 三角色页面、窗口和运行时 | 页面可操作、弹层可关闭、键盘焦点恢复 | 27 张截图、32 次实际 API 请求记录、匿名访问 401、控制台无警告或错误 | Verified | `screenshots/final/final-browser.json`、`browser-final.log` |
 | VIS-02 | 1920×1080 至 390×844 七视口 | 无页面横向溢出、无导航覆盖、首屏和窗口网格合理 | 21 项几何检查覆盖乘客首页、选座与售票员工作区。窗口为 4/3/3/3/2/2/1 列。实际长航线、港口和船舶名称在三种视口无页面横向溢出 | Verified | `screenshots/delivery/delivery-browser.json`、`long-text-final.log` |
+| VIS-03 | Firefox ESR 153.5.1 实际视口与角色界面 | 三角色登录与退出、七个窗口宽度、船舱和报表可操作 | 16 项布局检查通过。1366×768 保持三列，390×844 的选座标题、返回键和进度条在导航下方。未记录控制台错误 | Verified | `firefox-browser.log`、`screenshots/firefox/firefox-browser.json`、`chromium-compat.log` |
 | BIZ-01 | 答辩三角色浏览器闭环 | 查询、两座锁定、支付、票、检票和报表相连 | 实际浏览器逐步完成；订单确认后付款、真实电子票、同票重复检票 409、报表售票数增 2 且净额增加等于本单票款 | Verified | `delivery-browser.log`、`screenshots/delivery/` |
 | BIZ-02 | 真实页面业务模块 | 可读、可操作，动作遵守后端规则 | 认证、班次、角色导航、购票视觉、订单支付/打印/退改、管理写入、窗口出票检票与报表模块通过 | Verified | `auth-browser.log`、`layout-browser.log`、`*-extended.log` |
 | ENG-01 | 前端锁文件安装、单测、类型及生产构建 | 从干净目录全部通过 | 干净目录锁文件安装、1 个单测、类型检查和 Vite 构建通过 | Verified | `frontend-clean-final.log` |
 | ENG-02 | 后端实际 JDK 17 构建 | 通过 Maven reactor 及现有测试 | Maven 3.9.11、JDK 17.0.18，后端构建成功，14 个单测通过 | Verified | `backend-final.log` |
 | PERF-01 | 1440×960 实测帧率、长任务和路由资源 | 能说明可测的质量与材料降级 | 软件渲染三轮采样，班次与报表滚动有所改善，实际数字与限制见报告 | Verified | `performance-final.json`、`performance-delivery.json` |
-| PERF-02 | 物理 GPU、独立浏览器引擎 | 桌面交互实机帧率及跨引擎视觉 | 当前仅验证 Chromium 和模拟兼容降级，物理硬件与独立引擎验收受限 | Blocked | `performance-optimized.json` |
+| PERF-02 | 硬件加速桌面 | 普通实体桌面的主要交互帧率 | 当前环境未暴露 GPU，Chromium 的性能样本使用 SwiftShader 软件合成。Firefox 的追加验证覆盖兼容布局 | Blocked | `performance-delivery.json`、`firefox-browser.log` |
 
 ## 动效矩阵
 
